@@ -33,7 +33,7 @@ struct PinCardView: View {
                         )
                     )
             } else {
-                Color(hex: pin.colorHex)
+                Color(pin.colorHex)
                     .frame(minHeight: 100)
             }
 

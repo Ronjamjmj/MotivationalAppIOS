@@ -76,7 +76,7 @@ struct DailyView: View {
                             .tracking(1.5)
                             .textCase(.uppercase)
 
-                        Text(""\(pin.quote)"")
+                        Text("\"\(pin.quote)\"")
                             .font(.system(size: 20, weight: .medium, design: .serif))
                             .foregroundColor(.white)
                             .multilineTextAlignment(.center)

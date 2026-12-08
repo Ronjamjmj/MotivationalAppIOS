@@ -24,19 +24,19 @@
 
 /* Begin PBXFileReference section */
 		A10001 /* MotivationalAppApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MotivationalAppApp.swift; sourceTree = "<group>"; };
-		A10002 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
-		A10003 /* QuotePin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuotePin.swift; sourceTree = "<group>"; };
+		A10002 /* ContentView.swift */       = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift;       sourceTree = "<group>"; };
+		A10003 /* QuotePin.swift */          = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuotePin.swift;          sourceTree = "<group>"; };
 		A10004 /* PinBoardViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PinBoardViewModel.swift; sourceTree = "<group>"; };
-		A10005 /* BoardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoardView.swift; sourceTree = "<group>"; };
-		A10006 /* PinCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PinCardView.swift; sourceTree = "<group>"; };
-		A10007 /* PinDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PinDetailView.swift; sourceTree = "<group>"; };
-		A10008 /* AddPinView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddPinView.swift; sourceTree = "<group>"; };
-		A10009 /* DailyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyView.swift; sourceTree = "<group>"; };
-		A10010 /* FavoritesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesView.swift; sourceTree = "<group>"; };
-		A10011 /* DesignSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem.swift; sourceTree = "<group>"; };
-		A10012 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A10005 /* BoardView.swift */         = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoardView.swift;         sourceTree = "<group>"; };
+		A10006 /* PinCardView.swift */       = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PinCardView.swift;       sourceTree = "<group>"; };
+		A10007 /* PinDetailView.swift */     = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PinDetailView.swift;     sourceTree = "<group>"; };
+		A10008 /* AddPinView.swift */        = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddPinView.swift;        sourceTree = "<group>"; };
+		A10009 /* DailyView.swift */         = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyView.swift;         sourceTree = "<group>"; };
+		A10010 /* FavoritesView.swift */     = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesView.swift;     sourceTree = "<group>"; };
+		A10011 /* DesignSystem.swift */      = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem.swift;      sourceTree = "<group>"; };
+		A10012 /* Assets.xcassets */         = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets;      sourceTree = "<group>"; };
 		A10013 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
-		A10020 /* MotivationalApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MotivationalApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A10020 /* MotivationalApp.app */     = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MotivationalApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -50,11 +50,11 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		ROOT /* = */ = {
+		ROOT = {
 			isa = PBXGroup;
 			children = (
 				MAINGROUP /* MotivationalApp */,
-				PRODUCTS /* Products */,
+				PRODUCTS   /* Products */,
 			);
 			sourceTree = "<group>";
 		};
@@ -70,13 +70,11 @@
 			isa = PBXGroup;
 			children = (
 				A10001 /* MotivationalAppApp.swift */,
-				A10002 /* ContentView.swift */,
-				A10011 /* DesignSystem.swift */,
-				MODELSGROUP /* Models */,
-				VIEWMODELSGROUP /* ViewModels */,
-				VIEWSGROUP /* Views */,
 				A10012 /* Assets.xcassets */,
-				PREVIEWGROUP /* Preview Content */,
+				MODELSGROUP      /* Models */,
+				VIEWMODELSGROUP  /* ViewModels */,
+				VIEWSGROUP       /* Views */,
+				PREVIEWGROUP     /* Preview Content */,
 			);
 			path = MotivationalApp;
 			sourceTree = "<group>";
@@ -100,6 +98,8 @@
 		VIEWSGROUP /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				A10002 /* ContentView.swift */,
+				A10011 /* DesignSystem.swift */,
 				A10005 /* BoardView.swift */,
 				A10006 /* PinCardView.swift */,
 				A10007 /* PinDetailView.swift */,
@@ -126,8 +126,8 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = BUILDCONFIGLIST /* Build configuration list for PBXNativeTarget "MotivationalApp" */;
 			buildPhases = (
-				SOURCES /* Sources */,
-				C10001 /* Frameworks */,
+				SOURCES   /* Sources */,
+				C10001    /* Frameworks */,
 				RESOURCES /* Resources */,
 			);
 			buildRules = (
@@ -380,7 +380,7 @@
 		PROJBUILDCONFIGLIST /* Build configuration list for PBXProject "MotivationalApp" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				DEBUG1 /* Debug */,
+				DEBUG1   /* Debug */,
 				RELEASE1 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
@@ -389,7 +389,7 @@
 		BUILDCONFIGLIST /* Build configuration list for PBXNativeTarget "MotivationalApp" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				TARGETDEBUG /* Debug */,
+				TARGETDEBUG   /* Debug */,
 				TARGETRELEASE /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;

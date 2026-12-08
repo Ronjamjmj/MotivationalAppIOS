@@ -31,7 +31,7 @@ struct PinDetailView: View {
 
                         // Quote
                         VStack(spacing: 10) {
-                            Text(""\(pin.quote)"")
+                            Text("\"\(pin.quote)\"")
                                 .font(.system(size: 22, weight: .medium, design: .serif))
                                 .foregroundColor(.textDark)
                                 .multilineTextAlignment(.center)
