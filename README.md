@@ -1,4 +1,4 @@
-# MotivationalApp ✨
+# Pinspire ✨
 
 A pastel Pinterest-style iOS app to keep you motivated while studying.
 
