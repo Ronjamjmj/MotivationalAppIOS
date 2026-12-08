@@ -7,7 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		B10001 /* MotivationalAppApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10001 /* MotivationalAppApp.swift */; };
+		B10001 /* PinspireApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10001 /* PinspireApp.swift */; };
 		B10002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10002 /* ContentView.swift */; };
 		B10003 /* QuotePin.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10003 /* QuotePin.swift */; };
 		B10004 /* PinBoardViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10004 /* PinBoardViewModel.swift */; };
@@ -23,7 +23,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		A10001 /* MotivationalAppApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MotivationalAppApp.swift; sourceTree = "<group>"; };
+		A10001 /* PinspireApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PinspireApp.swift; sourceTree = "<group>"; };
 		A10002 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		A10003 /* QuotePin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuotePin.swift; sourceTree = "<group>"; };
 		A10004 /* PinBoardViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PinBoardViewModel.swift; sourceTree = "<group>"; };
@@ -36,7 +36,7 @@
 		A10011 /* DesignSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem.swift; sourceTree = "<group>"; };
 		A10012 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A10013 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
-		A10020 /* MotivationalApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MotivationalApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A10020 /* Pinspire.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Pinspire.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -50,17 +50,17 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		MAINGROUP /* MotivationalApp */ = {
+		MAINGROUP /* Pinspire */ = {
 			isa = PBXGroup;
 			children = (
-				A10001 /* MotivationalAppApp.swift */,
+				A10001 /* PinspireApp.swift */,
 				A10012 /* Assets.xcassets */,
 				MODELSGROUP /* Models */,
 				VIEWMODELSGROUP /* ViewModels */,
 				VIEWSGROUP /* Views */,
 				PREVIEWGROUP /* Preview Content */,
 			);
-			path = MotivationalApp;
+			path = Pinspire;
 			sourceTree = "<group>";
 		};
 		MODELSGROUP /* Models */ = {
@@ -82,7 +82,7 @@
 		PRODUCTS /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				A10020 /* MotivationalApp.app */,
+				A10020 /* Pinspire.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -90,7 +90,7 @@
 		ROOT = {
 			isa = PBXGroup;
 			children = (
-				MAINGROUP /* MotivationalApp */,
+				MAINGROUP /* Pinspire */,
 				PRODUCTS /* Products */,
 			);
 			sourceTree = "<group>";
@@ -121,9 +121,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		TARGET1 /* MotivationalApp */ = {
+		TARGET1 /* Pinspire */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = BUILDCONFIGLIST /* Build configuration list for PBXNativeTarget "MotivationalApp" */;
+			buildConfigurationList = BUILDCONFIGLIST /* Build configuration list for PBXNativeTarget "Pinspire" */;
 			buildPhases = (
 				SOURCES /* Sources */,
 				C10001 /* Frameworks */,
@@ -133,9 +133,9 @@
 			);
 			dependencies = (
 			);
-			name = MotivationalApp;
-			productName = MotivationalApp;
-			productReference = A10020 /* MotivationalApp.app */;
+			name = Pinspire;
+			productName = Pinspire;
+			productReference = A10020 /* Pinspire.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -153,7 +153,7 @@
 					};
 				};
 			};
-			buildConfigurationList = PROJBUILDCONFIGLIST /* Build configuration list for PBXProject "MotivationalApp" */;
+			buildConfigurationList = PROJBUILDCONFIGLIST /* Build configuration list for PBXProject "Pinspire" */;
 			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
@@ -166,7 +166,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				TARGET1 /* MotivationalApp */,
+				TARGET1 /* Pinspire */,
 			);
 		};
 /* End PBXProject section */
@@ -188,7 +188,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				B10001 /* MotivationalAppApp.swift in Sources */,
+				B10001 /* PinspireApp.swift in Sources */,
 				B10002 /* ContentView.swift in Sources */,
 				B10003 /* QuotePin.swift in Sources */,
 				B10004 /* PinBoardViewModel.swift in Sources */,
@@ -330,7 +330,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_ASSET_PATHS = "\"MotivationalApp/Preview Content\"";
+				DEVELOPMENT_ASSET_PATHS = "\"Pinspire/Preview Content\"";
 				DEVELOPMENT_TEAM = JF38A969MS;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -361,7 +361,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_ASSET_PATHS = "\"MotivationalApp/Preview Content\"";
+				DEVELOPMENT_ASSET_PATHS = "\"Pinspire/Preview Content\"";
 				DEVELOPMENT_TEAM = JF38A969MS;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -388,7 +388,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		BUILDCONFIGLIST /* Build configuration list for PBXNativeTarget "MotivationalApp" */ = {
+		BUILDCONFIGLIST /* Build configuration list for PBXNativeTarget "Pinspire" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				TARGETDEBUG /* Debug */,
@@ -397,7 +397,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		PROJBUILDCONFIGLIST /* Build configuration list for PBXProject "MotivationalApp" */ = {
+		PROJBUILDCONFIGLIST /* Build configuration list for PBXProject "Pinspire" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				DEBUG1 /* Debug */,
