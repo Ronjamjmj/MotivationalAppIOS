@@ -2,11 +2,11 @@ import SwiftUI
 
 struct DailyView: View {
     @EnvironmentObject var viewModel: PinBoardViewModel
+    @Environment(\.horizontalSizeClass) var horizontalSizeClass
 
     var body: some View {
         NavigationView {
             ZStack {
-                // Soft gradient background
                 LinearGradient(
                     colors: [Color(hex: "#FFF0F5"), Color(hex: "#EDE7F6")],
                     startPoint: .topLeading,
@@ -15,25 +15,46 @@ struct DailyView: View {
                 .ignoresSafeArea()
 
                 ScrollView {
-                    VStack(spacing: 32) {
-                        headerSection
-                        dailyQuoteCard
-                        streakSection
-                        randomInspire
+                    if horizontalSizeClass == .regular {
+                        // iPad: two-column side-by-side layout
+                        VStack(spacing: 32) {
+                            headerSection
+                            HStack(alignment: .top, spacing: 24) {
+                                dailyQuoteCard
+                                    .frame(maxWidth: .infinity)
+                                VStack(spacing: 24) {
+                                    streakSection
+                                    randomInspire
+                                }
+                                .frame(maxWidth: .infinity)
+                            }
+                        }
+                        .padding(32)
+                        .padding(.top, 20)
+                    } else {
+                        // iPhone: original single-column
+                        VStack(spacing: 32) {
+                            headerSection
+                            dailyQuoteCard
+                            streakSection
+                            randomInspire
+                        }
+                        .padding(24)
+                        .padding(.top, 20)
                     }
-                    .padding(24)
-                    .padding(.top, 20)
                 }
             }
             .navigationBarHidden(true)
         }
+        .navigationViewStyle(.stack)
     }
 
     // MARK: Header
     private var headerSection: some View {
         VStack(spacing: 6) {
-            Text("✨ Daily Inspiration")
-                .font(.system(size: 26, weight: .bold, design: .serif))
+            Text("✨ Daily Motivation")
+                .font(.system(size: horizontalSizeClass == .regular ? 32 : 26,
+                              weight: .bold, design: .serif))
                 .foregroundColor(.textDark)
             Text(Date().formatted(date: .complete, time: .omitted))
                 .font(.subheadline)
@@ -50,7 +71,7 @@ struct DailyView: View {
                         Image(uiImage: uiImage)
                             .resizable()
                             .scaledToFill()
-                            .frame(height: 300)
+                            .frame(height: horizontalSizeClass == .regular ? 380 : 300)
                             .clipped()
                             .overlay(
                                 LinearGradient(
@@ -65,7 +86,7 @@ struct DailyView: View {
                             startPoint: .topLeading,
                             endPoint: .bottomTrailing
                         )
-                        .frame(height: 260)
+                        .frame(height: horizontalSizeClass == .regular ? 340 : 260)
                     }
 
                     VStack(spacing: 12) {
@@ -77,7 +98,8 @@ struct DailyView: View {
                             .textCase(.uppercase)
 
                         Text("\"\(pin.quote)\"")
-                            .font(.system(size: 20, weight: .medium, design: .serif))
+                            .font(.system(size: horizontalSizeClass == .regular ? 24 : 20,
+                                          weight: .medium, design: .serif))
                             .foregroundColor(.white)
                             .multilineTextAlignment(.center)
                             .padding(.horizontal)
@@ -88,7 +110,6 @@ struct DailyView: View {
                                 .foregroundColor(.white.opacity(0.8))
                         }
 
-                        // Category tag
                         Text(pin.category.emoji + " " + pin.category.rawValue)
                             .font(.caption)
                             .padding(.horizontal, 12)

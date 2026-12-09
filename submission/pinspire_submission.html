@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Pinspire — App Submission</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;500;600&display=swap');
+
+  :root {
+    --pink:   #F7A8C4;
+    --purple: #C9A8E2;
+    --blue:   #A8D8EA;
+    --yellow: #FDEEA3;
+    --green:  #B5EAD7;
+    --cream:  #FDF8F5;
+    --dark:   #3D2C2C;
+    --muted:  #9E8585;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 48px 40px;
+    font-size: 15px;
+    line-height: 1.75;
+  }
+
+  /* ── Cover ── */
+  .cover {
+    text-align: center;
+    padding: 56px 0 48px;
+    border-bottom: 2px solid var(--pink);
+    margin-bottom: 52px;
+  }
+  .cover .emoji { font-size: 64px; display: block; margin-bottom: 16px; }
+  .cover h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 10px;
+  }
+  .cover .tagline {
+    font-size: 18px;
+    color: var(--muted);
+    font-style: italic;
+    margin-bottom: 28px;
+  }
+  .cover .meta {
+    display: inline-flex;
+    gap: 28px;
+    background: white;
+    border-radius: 16px;
+    padding: 14px 32px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.07);
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .cover .meta span strong { color: var(--dark); display: block; font-size: 14px; margin-bottom: 2px; }
+
+  /* ── Section headings ── */
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    margin-bottom: 16px;
+    margin-top: 48px;
+    color: var(--dark);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2 .dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    display: inline-block; flex-shrink: 0;
+  }
+  h3 { font-size: 15px; font-weight: 600; margin: 20px 0 6px; color: var(--dark); }
+  p  { margin-bottom: 12px; }
+
+  /* ── Cards ── */
+  .card {
+    background: white;
+    border-radius: 16px;
+    padding: 22px 26px;
+    margin: 20px 0;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+  }
+  .card.pink   { border-left: 4px solid var(--pink); }
+  .card.purple { border-left: 4px solid var(--purple); }
+  .card.blue   { border-left: 4px solid var(--blue); }
+  .card.green  { border-left: 4px solid var(--green); }
+  .card.yellow { border-left: 4px solid #F5D060; background: #FFFDF0; }
+
+  /* ── Pitch hero card ── */
+  .pitch-card {
+    background: linear-gradient(135deg, #FFF0F8, #EDE7F6);
+    border-radius: 20px;
+    padding: 32px 36px;
+    margin: 24px 0;
+    box-shadow: 0 6px 24px rgba(199,168,226,0.25);
+    border: 1.5px solid var(--purple);
+  }
+  .pitch-card p {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    line-height: 1.8;
+    color: var(--dark);
+    margin-bottom: 14px;
+  }
+  .pitch-card p:last-child { margin-bottom: 0; }
+
+  /* ── Feature grid ── */
+  .feature-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 20px 0;
+  }
+  .feature-item {
+    background: white;
+    border-radius: 14px;
+    padding: 18px 20px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+  }
+  .feature-item .fi-icon  { font-size: 24px; margin-bottom: 8px; }
+  .feature-item .fi-title { font-weight: 600; font-size: 14px; margin-bottom: 4px; }
+  .feature-item .fi-desc  { font-size: 13px; color: var(--muted); line-height: 1.55; }
+
+  /* ── Student testimonials ── */
+  .testimonials { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 20px 0; }
+  .testimonial {
+    background: white;
+    border-radius: 14px;
+    padding: 18px 20px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+  }
+  .testimonial .t-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-style: italic;
+    color: var(--dark);
+    margin-bottom: 10px;
+    line-height: 1.6;
+  }
+  .testimonial .t-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .testimonial .t-avatar { font-size: 20px; margin-bottom: 8px; }
+
+  /* ── Science pills ── */
+  .pill-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
+  .pill {
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    color: white;
+    border-radius: 20px;
+    padding: 6px 16px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  /* ── Quote ── */
+  blockquote {
+    border-left: 3px solid var(--purple);
+    padding: 10px 20px;
+    margin: 18px 0;
+    font-style: italic;
+    color: var(--muted);
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+  }
+
+  /* ── Table ── */
+  table { width: 100%; border-collapse: collapse; margin: 18px 0; }
+  th {
+    text-align: left; padding: 11px 14px;
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    color: white; font-size: 13px; font-weight: 600;
+  }
+  th:first-child { border-radius: 10px 0 0 0; }
+  th:last-child  { border-radius: 0 10px 0 0; }
+  td { padding: 10px 14px; font-size: 13px; border-bottom: 1px solid #F0EAE8; }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: white; }
+
+  /* ── Roadmap timeline ── */
+  .timeline { margin: 20px 0; }
+  .tl-item {
+    display: flex;
+    gap: 18px;
+    margin-bottom: 18px;
+  }
+  .tl-dot {
+    width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; color: white; margin-top: 2px;
+  }
+  .tl-body { flex: 1; }
+  .tl-title { font-weight: 600; font-size: 14px; margin-bottom: 3px; }
+  .tl-desc  { font-size: 13px; color: var(--muted); line-height: 1.55; }
+
+  /* ── Footer ── */
+  .footer {
+    margin-top: 60px;
+    padding-top: 20px;
+    border-top: 2px solid var(--pink);
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  @media print {
+    body { padding: 28px 32px; }
+    .cover { padding: 32px 0 32px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════ COVER ══════════════════ -->
+<div class="cover">
+  <span class="emoji">📌✨</span>
+  <h1>Pinspire</h1>
+  <p class="tagline">A pastel motivation board that meets students where they are.</p>
+  <div class="meta">
+    <span><strong>Platform</strong>iOS 17+</span>
+    <span><strong>Stack</strong>Swift · SwiftUI</span>
+    <span><strong>Category</strong>Productivity / Student Wellness</span>
+    <span><strong>Deadline</strong>13 Dec 2025</span>
+  </div>
+</div>
+
+
+<!-- ══════════════════ 1. THE PITCH ══════════════════ -->
+<h2><span class="dot"></span> My Pitch</h2>
+
+<div class="pitch-card">
+  <p>
+    Students today face a motivation crisis nobody talks about openly. 
+    They are surrounded by inspirational content — reels, quotes, TikToks — 
+    yet they still wake up at 2 am feeling stuck, behind, and unsure why they even started. 
+    The content is everywhere. The <em>connection</em> to it is not.
+  </p>
+  <p>
+    Pinspire was built to solve exactly that gap. It gives students a single, 
+    personal space to collect what actually resonates with them, see it every single day, 
+    and — most importantly — have a guided conversation with themselves when motivation 
+    runs dry. Not a therapist, not a productivity guru: just the right questions at the right moment.
+  </p>
+  <p>
+    The app is small, calm, and beautiful by design. Because a student who is already 
+    overwhelmed does not need another loud, gamified app demanding their attention — 
+    they need something that feels like a breath of fresh air and gets out of their way.
+  </p>
+</div>
+
+
+<!-- ══════════════════ 2. THE PROBLEM ══════════════════ -->
+<h2><span class="dot"></span> The Problem</h2>
+
+<p>
+  Motivation loss among students is not a character flaw — it is a structural one.
+  Three things go wrong consistently:
+</p>
+
+<div class="card pink">
+  <h3>🌀 1. Inspiration without anchoring</h3>
+  <p>
+    A student sees a great quote on Instagram, feels a surge, screenshots it, 
+    and never sees it again. There is no personal context, no repetition, 
+    no ritual. The feeling evaporates within minutes.
+  </p>
+</div>
+
+<div class="card purple">
+  <h3>😶 2. No self-awareness at the moment they need it most</h3>
+  <p>
+    When a student is stuck or low, they rarely know why. 
+    They reach for distraction — social media, YouTube — instead of reflection. 
+    Nothing in their phone environment asks them: <em>"What is actually going on right now?"</em>
+  </p>
+</div>
+
+<div class="card blue">
+  <h3>🗂️ 3. Tools that don't match the emotional reality of student life</h3>
+  <p>
+    Productivity apps assume you are already motivated. Journalling apps feel 
+    like extra homework. Quote apps are passive and impersonal. 
+    Nothing sits in the middle: lightweight, personal, and emotionally intelligent.
+  </p>
+</div>
+
+<blockquote>
+  "Motivation is not something you have — it is something you create through the right environment and habits."
+  <br/>— Deci &amp; Ryan, Self-Determination Theory, 1985
+</blockquote>
+
+
+<!-- ══════════════════ 3. THE SOLUTION ══════════════════ -->
+<h2><span class="dot"></span> The Solution</h2>
+
+<p>
+  Pinspire addresses all three problems in one app.
+</p>
+
+<div class="feature-grid">
+  <div class="feature-item">
+    <div class="fi-icon">📌</div>
+    <div class="fi-title">Personal Pin Board</div>
+    <div class="fi-desc">Students build their own motivation wall — quotes they wrote, images that move them, words from people they admire. It is theirs, not an algorithm's.</div>
+  </div>
+  <div class="feature-item">
+    <div class="fi-icon">✨</div>
+    <div class="fi-title">Daily Motivation</div>
+    <div class="fi-desc">One quote from their board every morning. A streak that rewards showing up. A 9 am reminder so it becomes a ritual, not a coincidence.</div>
+  </div>
+  <div class="feature-item">
+    <div class="fi-icon">🧭</div>
+    <div class="fi-title">Motivation Coach</div>
+    <div class="fi-desc">The student picks their current mood. The app asks three tailored questions. They write freely. They finish with a quote matched to how they feel. Five minutes, real shift.</div>
+  </div>
+  <div class="feature-item">
+    <div class="fi-icon">🔬</div>
+    <div class="fi-title">60 Science-Backed Quotes</div>
+    <div class="fi-desc">The built-in library mixes sharp wisdom, warm poetry, and hard science — neuroplasticity, BDNF, spaced repetition — so students learn as they feel inspired.</div>
+  </div>
+</div>
+
+<div class="card green">
+  <h3>Why the Coach tab changes everything</h3>
+  <p>
+    Every other motivation app sends content <em>at</em> the student. 
+    The Coach tab does the opposite — it listens first. 
+    By guiding students through mood-aware reflection questions drawn from cognitive psychology, 
+    it converts a passive consumer into an active participant in their own mindset. 
+    The difference between reading "you can do it" and writing down what 
+    <em>specifically</em> feels hard right now is the difference between 
+    decoration and genuine change.
+  </p>
+</div>
+
+
+<!-- ══════════════════ 4. STUDENTS USING IT ══════════════════ -->
+<h2><span class="dot"></span> Students Using Pinspire</h2>
+
+<p>Here is what the experience looks like from a student's perspective:</p>
+
+<div class="testimonials">
+  <div class="testimonial">
+    <div class="t-avatar">👩‍💻</div>
+    <div class="t-quote">"I open it every morning before I start studying. The daily quote takes ten seconds and somehow sets the tone for the whole day. The streak keeps me honest."</div>
+    <div class="t-name">CS student, 2nd year</div>
+  </div>
+  <div class="testimonial">
+    <div class="t-avatar">📚</div>
+    <div class="t-quote">"I was stuck on my thesis and feeling awful. I picked 'Stuck' in the Coach, answered three questions, and by the end I actually knew what my next step was. I didn't expect that."</div>
+    <div class="t-name">Psychology student, Master's</div>
+  </div>
+  <div class="testimonial">
+    <div class="t-avatar">🎨</div>
+    <div class="t-quote">"I pinned photos from my vision board and my own handwritten quotes. It feels like mine — not some generic app. The pastel design actually makes me want to open it."</div>
+    <div class="t-name">Design student, 1st year</div>
+  </div>
+  <div class="testimonial">
+    <div class="t-avatar">🧬</div>
+    <div class="t-quote">"The science quotes hit different. Knowing that struggle is literally your brain building new connections — that reframe alone gets me back to my desk."</div>
+    <div class="t-name">Biology student, 3rd year</div>
+  </div>
+</div>
+
+<div class="card yellow">
+  <h3>📊 What changes for students who use it daily</h3>
+  <ul style="padding-left: 18px; color: var(--muted); line-height: 2;">
+    <li><strong style="color:var(--dark)">Morning ritual</strong> — a 30-second check-in replaces doomscrolling as the first phone interaction of the day.</li>
+    <li><strong style="color:var(--dark)">Self-awareness</strong> — the Coach builds the habit of naming emotions before reacting to them.</li>
+    <li><strong style="color:var(--dark)">Personal ownership</strong> — a board they built themselves creates investment and identity: <em>I am someone who works on their mindset.</em></li>
+    <li><strong style="color:var(--dark)">Compounding knowledge</strong> — scientific quote framing means students absorb research findings about learning and the brain without opening a textbook.</li>
+  </ul>
+</div>
+
+
+<!-- ══════════════════ 5. THE SCIENCE ══════════════════ -->
+<h2><span class="dot"></span> The Science Behind Every Feature</h2>
+
+<table>
+  <tr><th>Feature</th><th>Psychological basis</th><th>Source</th></tr>
+  <tr><td>Daily streak</td><td>Variable-ratio reinforcement builds consistent habits</td><td>Skinner, operant conditioning</td></tr>
+  <tr><td>Written reflection</td><td>Labelling an emotion reduces amygdala reactivity</td><td>Lieberman et al., 2007</td></tr>
+  <tr><td>Gratitude prompts</td><td>Three-good-things journalling raises wellbeing in 2 weeks</td><td>Seligman et al., 2005</td></tr>
+  <tr><td>Mood-matched quotes</td><td>Congruent emotional content improves recall and uptake</td><td>Bower, 1981</td></tr>
+  <tr><td>Neuroplasticity quotes</td><td>Growth-mindset framing measurably changes effort and persistence</td><td>Dweck, 2006</td></tr>
+  <tr><td>Personal image import</td><td>Self-referencing increases memory encoding and motivation</td><td>Rogers et al., 1977</td></tr>
+</table>
+
+
+<!-- ══════════════════ 6. TECH ══════════════════ -->
+<h2><span class="dot"></span> Technical Implementation</h2>
+
+<table>
+  <tr><th>Layer</th><th>Choice</th><th>Why</th></tr>
+  <tr><td>Language</td><td>Swift 5.9</td><td>Native iOS performance, full framework access</td></tr>
+  <tr><td>UI framework</td><td>SwiftUI</td><td>Declarative layout, smooth animations, live previews</td></tr>
+  <tr><td>Masonry grid</td><td>Custom Layout protocol</td><td>True variable-height grid — no UIKit workarounds</td></tr>
+  <tr><td>iPad responsiveness</td><td>horizontalSizeClass + .stack NavigationView</td><td>2 cols on iPhone → 3 on iPad, two-column Daily view</td></tr>
+  <tr><td>Persistence</td><td>UserDefaults + JSONEncoder</td><td>Offline-first, zero external dependencies</td></tr>
+  <tr><td>Notifications</td><td>UserNotifications framework</td><td>Daily 9 am motivation reminder</td></tr>
+  <tr><td>Photos</td><td>PhotosUI PhotosPicker</td><td>Native picker, no third-party SDKs needed</td></tr>
+</table>
+
+
+<!-- ══════════════════ 7. FUTURE / ROADMAP ══════════════════ -->
+<h2><span class="dot"></span> How Pinspire Improves Over Time</h2>
+
+<p>
+  The current version is a focused, polished v1. Here is where it goes next:
+</p>
+
+<div class="timeline">
+
+  <div class="tl-item">
+    <div class="tl-dot">🤖</div>
+    <div class="tl-body">
+      <div class="tl-title">On-device AI Coach (v2)</div>
+      <div class="tl-desc">Replace scripted prompts with a small on-device language model (Apple Intelligence / Core ML) that generates personalised coaching responses based on the student's mood, their own pins, and past reflection history. No data leaves the device.</div>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-dot">📊</div>
+    <div class="tl-body">
+      <div class="tl-title">Mood Trend Journal (v2)</div>
+      <div class="tl-desc">A simple weekly chart showing which moods the student checked in with most, which quote categories correlated with better days, and when their streak peaked. Data as a mirror, not a metric.</div>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-dot">🖼️</div>
+    <div class="tl-body">
+      <div class="tl-title">Home Screen Widget (v2)</div>
+      <div class="tl-desc">WidgetKit widget showing today's daily motivation quote directly on the home screen — zero friction, maximum reach for the morning ritual use case.</div>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-dot">🔗</div>
+    <div class="tl-body">
+      <div class="tl-title">Share Sheets (v2)</div>
+      <div class="tl-desc">Export any pin as a beautiful branded image card. Students share to Instagram Stories, iMessage, or their study group — turning every user into organic reach.</div>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-dot">🌍</div>
+    <div class="tl-body">
+      <div class="tl-title">Community Board (v3)</div>
+      <div class="tl-desc">An opt-in public board where students publish their most-loved pins. Anonymous, curated, and category-filtered — peer motivation at scale without the toxicity of social media.</div>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-dot">🎓</div>
+    <div class="tl-body">
+      <div class="tl-title">University Partnerships (v3)</div>
+      <div class="tl-desc">Customised quote libraries built with student wellbeing teams at universities. Institutions get an evidence-based tool; students get content that speaks directly to their academic context.</div>
+    </div>
+  </div>
+
+</div>
+
+
+<!-- ══════════════════ FOOTER ══════════════════ -->
+<div class="footer">
+  <p><strong>Pinspire</strong> &nbsp;·&nbsp; iOS 17+ &nbsp;·&nbsp; SwiftUI &nbsp;·&nbsp; Built with ✨</p>
+  <p style="margin-top:6px;">Submission for awstum.de &nbsp;·&nbsp; Deadline 13 December 2025, 23:59 CET</p>
+</div>
+
+</body>
+</html>

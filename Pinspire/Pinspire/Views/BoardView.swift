@@ -3,7 +3,12 @@ import PhotosUI
 
 struct BoardView: View {
     @EnvironmentObject var viewModel: PinBoardViewModel
+    @Environment(\.horizontalSizeClass) var horizontalSizeClass
     @State private var showAddPin = false
+
+    private var columnCount: Int {
+        horizontalSizeClass == .regular ? 3 : 2
+    }
 
     var body: some View {
         NavigationView {
@@ -26,6 +31,7 @@ struct BoardView: View {
             }
             .navigationBarHidden(true)
         }
+        .navigationViewStyle(.stack)
         .sheet(isPresented: $showAddPin) {
             AddPinView().environmentObject(viewModel)
         }
@@ -36,7 +42,8 @@ struct BoardView: View {
         HStack {
             VStack(alignment: .leading, spacing: 2) {
                 Text("My Board")
-                    .font(.system(size: 28, weight: .bold, design: .serif))
+                    .font(.system(size: horizontalSizeClass == .regular ? 34 : 28,
+                                  weight: .bold, design: .serif))
                     .foregroundColor(.textDark)
                 Text("\(viewModel.pins.count) pins · 🔥 \(viewModel.streakCount) day streak")
                     .font(.subheadline)
@@ -47,7 +54,7 @@ struct BoardView: View {
                 .font(.title2)
                 .foregroundColor(.pastelPurple)
         }
-        .padding(.horizontal, 20)
+        .padding(.horizontal, horizontalSizeClass == .regular ? 32 : 20)
         .padding(.top, 60)
         .padding(.bottom, 12)
     }
@@ -64,7 +71,7 @@ struct BoardView: View {
                         .onTapGesture { withAnimation { viewModel.selectedCategory = cat } }
                 }
             }
-            .padding(.horizontal, 20)
+            .padding(.horizontal, horizontalSizeClass == .regular ? 32 : 20)
             .padding(.vertical, 8)
         }
     }
@@ -79,20 +86,20 @@ struct BoardView: View {
         .padding(10)
         .background(Color.white.opacity(0.85))
         .cornerRadius(14)
-        .padding(.horizontal, 20)
+        .padding(.horizontal, horizontalSizeClass == .regular ? 32 : 20)
         .padding(.bottom, 10)
     }
 
     // MARK: Grid
     private var pinsGrid: some View {
         ScrollView {
-            MasonryLayout(columns: 2, spacing: 12) {
+            MasonryLayout(columns: columnCount, spacing: 12) {
                 ForEach(viewModel.filteredPins) { pin in
                     PinCardView(pin: pin)
                         .environmentObject(viewModel)
                 }
             }
-            .padding(.horizontal, 16)
+            .padding(.horizontal, horizontalSizeClass == .regular ? 32 : 16)
             .padding(.bottom, 110)
         }
     }
@@ -124,7 +131,7 @@ struct BoardView: View {
             .cornerRadius(30)
             .shadow(color: .pastelPink.opacity(0.45), radius: 12, x: 0, y: 6)
         }
-        .padding(.trailing, 20)
+        .padding(.trailing, horizontalSizeClass == .regular ? 40 : 20)
         .padding(.bottom, 28)
     }
 }

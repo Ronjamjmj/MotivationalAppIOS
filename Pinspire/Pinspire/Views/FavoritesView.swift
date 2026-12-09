@@ -2,9 +2,14 @@ import SwiftUI
 
 struct FavoritesView: View {
     @EnvironmentObject var viewModel: PinBoardViewModel
+    @Environment(\.horizontalSizeClass) var horizontalSizeClass
 
     private var favorites: [QuotePin] {
         viewModel.pins.filter(\.isFavorite)
+    }
+
+    private var columnCount: Int {
+        horizontalSizeClass == .regular ? 3 : 2
     }
 
     var body: some View {
@@ -17,7 +22,8 @@ struct FavoritesView: View {
                     HStack {
                         VStack(alignment: .leading, spacing: 2) {
                             Text("Saved Pins")
-                                .font(.system(size: 28, weight: .bold, design: .serif))
+                                .font(.system(size: horizontalSizeClass == .regular ? 34 : 28,
+                                              weight: .bold, design: .serif))
                                 .foregroundColor(.textDark)
                             Text("\(favorites.count) favourites")
                                 .font(.subheadline).foregroundColor(.textMuted)
@@ -27,7 +33,7 @@ struct FavoritesView: View {
                             .font(.title2)
                             .foregroundColor(.pastelPink)
                     }
-                    .padding(.horizontal, 20)
+                    .padding(.horizontal, horizontalSizeClass == .regular ? 32 : 20)
                     .padding(.top, 60)
                     .padding(.bottom, 16)
 
@@ -43,13 +49,13 @@ struct FavoritesView: View {
                         Spacer()
                     } else {
                         ScrollView {
-                            MasonryLayout(columns: 2, spacing: 12) {
+                            MasonryLayout(columns: columnCount, spacing: 12) {
                                 ForEach(favorites) { pin in
                                     PinCardView(pin: pin)
                                         .environmentObject(viewModel)
                                 }
                             }
-                            .padding(.horizontal, 16)
+                            .padding(.horizontal, horizontalSizeClass == .regular ? 32 : 16)
                             .padding(.bottom, 110)
                         }
                     }
@@ -57,5 +63,6 @@ struct FavoritesView: View {
             }
             .navigationBarHidden(true)
         }
+        .navigationViewStyle(.stack)
     }
 }

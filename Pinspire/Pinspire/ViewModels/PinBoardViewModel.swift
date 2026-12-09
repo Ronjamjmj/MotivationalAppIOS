@@ -36,7 +36,11 @@ class PinBoardViewModel: ObservableObject {
     func loadPins() {
         if let data    = UserDefaults.standard.data(forKey: pinsKey),
            let decoded = try? JSONDecoder().decode([QuotePin].self, from: data) {
-            pins = decoded
+            // Merge any builtIn quotes the user doesn't have yet (identified by quote text)
+            let existingQuotes = Set(decoded.map(\.quote))
+            let newBuiltIns    = QuotePin.builtIn.filter { !existingQuotes.contains($0.quote) }
+            pins = decoded + newBuiltIns
+            if !newBuiltIns.isEmpty { savePins() }
         } else {
             pins = QuotePin.builtIn
             savePins()

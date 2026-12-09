@@ -7,16 +7,20 @@ struct ContentView: View {
     var body: some View {
         TabView(selection: $selectedTab) {
             BoardView()
-                .tabItem { Label("Board",  systemImage: "square.grid.2x2.fill") }
+                .tabItem { Label("Board",   systemImage: "square.grid.2x2.fill") }
                 .tag(0)
 
             DailyView()
-                .tabItem { Label("Daily",  systemImage: "sparkles") }
+                .tabItem { Label("Daily",   systemImage: "sparkles") }
                 .tag(1)
 
-            FavoritesView()
-                .tabItem { Label("Saved",  systemImage: "heart.fill") }
+            CoachView()
+                .tabItem { Label("Coach",   systemImage: "brain.head.profile") }
                 .tag(2)
+
+            FavoritesView()
+                .tabItem { Label("Saved",   systemImage: "heart.fill") }
+                .tag(3)
         }
         .environmentObject(viewModel)
         .tint(.pastelPink)
